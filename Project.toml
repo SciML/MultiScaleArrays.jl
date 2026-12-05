@@ -4,6 +4,7 @@ authors = ["Chris Rackauckas <accounts@chrisrackauckas.com>"]
 version = "1.27.3"
 
 [deps]
+ArrayInterface = "4fba245c-0d91-5ea0-9b3e-6abc04ee57a9"
 DiffEqBase = "2b5f629d-d688-5b77-993f-72d75c75574e"
 DifferentiationInterface = "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63"
 FiniteDiff = "6a86dc24-6348-571c-b903-95158fe2bd41"
@@ -28,6 +29,7 @@ MultiScaleArraysSparseDiffToolsExt = "SparseDiffTools"
 
 [compat]
 ADTypes = "1"
+ArrayInterface = "7"
 DiffEqBase = "7"
 DifferentiationInterface = "0.7.7"
 FiniteDiff = "2.3"

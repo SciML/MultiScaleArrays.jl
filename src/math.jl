@@ -104,6 +104,11 @@ function common_number(a, b)
         )
 end
 
+function ArrayInterface.zeromatrix(b::AMSA)
+    n = length(b)
+    return zeros(eltype(b), n, n)
+end
+
 ## Linear Algebra
 
 function LinearAlgebra.ldiv!(A::LinearAlgebra.LU, b::AMSA)

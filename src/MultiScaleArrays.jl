@@ -247,6 +247,7 @@ module MultiScaleArrays
     """
     abstract type AbstractMultiScaleArrayHead{B} <: AbstractMultiScaleArray{B} end
 
+    import ArrayInterface
     using DiffEqBase: DiffEqBase
     using Statistics: Statistics
     using LinearAlgebra: LinearAlgebra, ldiv!
