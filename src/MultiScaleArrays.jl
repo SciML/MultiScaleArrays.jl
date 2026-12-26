@@ -256,7 +256,6 @@ module MultiScaleArrays
     import OrdinaryDiffEqDifferentiation
     import SciMLBase
     using SciMLBase: full_cache, rand_cache
-    import DifferentiationInterface as DI
     using PrecompileTools: @compile_workload, @setup_workload
 
     Base.show(io::IO, x::AbstractMultiScaleArray) = invoke(show, Tuple{IO, Any}, io, x)
