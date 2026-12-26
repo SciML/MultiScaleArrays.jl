@@ -63,7 +63,6 @@ end
 @inline getindex(m::AbstractMultiScaleArray, i::CartesianIndex{1}) = m[i[1]] # (i, )
 
 eachindex(m::AbstractMultiScaleArray) = 1:length(m)
-endof(m::AbstractMultiScaleArray) = length(m)
 
 Base.eltype(::Type{<:AbstractMultiScaleArray{B}}) where {B <: Number} = B
 # For now, default to Float64 (like v0.5 version did) if not specified
