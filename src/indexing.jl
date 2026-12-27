@@ -4,7 +4,7 @@ nodeselect(ns::Tuple{}, i::Integer, I...) = throw(BoundsError(ns, i))
 nodechild(ns, i, j) = ns[i].nodes[j]
 
 function bisect_search(a, i)
-    return first(searchsorted(a, i))
+    return searchsortedfirst(a, i)
 end
 
 Base.IndexStyle(::Type{<:AbstractMultiScaleArray}) = IndexLinear()
