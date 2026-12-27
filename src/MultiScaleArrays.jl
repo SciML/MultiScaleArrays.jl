@@ -252,7 +252,7 @@ module MultiScaleArrays
     using Statistics: Statistics
     using LinearAlgebra: LinearAlgebra, ldiv!
     using FiniteDiff: FiniteDiff
-    import OrdinaryDiffEqCore, OrdinaryDiffEqRosenbrock, StochasticDiffEq, ForwardDiff
+    import OrdinaryDiffEqCore, OrdinaryDiffEqRosenbrock, StochasticDiffEqCore, ForwardDiff
     import OrdinaryDiffEqDifferentiation
     import SciMLBase
     using SciMLBase: full_cache, rand_cache
