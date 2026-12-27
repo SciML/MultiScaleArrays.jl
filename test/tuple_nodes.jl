@@ -76,6 +76,10 @@ scenario = construct(Scenario, (deepcopy(community),))
 @test getindices(scenario, 1, 2, 1) == 7:9
 @test getindices(scenario, 1, 2, 2) == 10:12
 
+@test level_iter(scenario, 1) === scenario.nodes
+@test collect(LevelIter(2, scenario, scenario)) ==
+    [(plant, plant) for plant in scenario.nodes[1].nodes]
+
 organ_ode = function (dorgan, organ, p, t)
     m = mean(organ)
     for i in eachindex(organ)
