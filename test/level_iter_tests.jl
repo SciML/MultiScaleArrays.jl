@@ -18,6 +18,19 @@ struct Embryo{T <: AbstractMultiScaleArray, B <: Number} <: AbstractMultiScaleAr
     values::Vector{B}
     end_idxs::Vector{Int}
 end
+struct TupleLevelNode{N <: Tuple} <: AbstractMultiScaleArray{Float64}
+    nodes::N
+    values::Vector{Float64}
+    end_idxs::Vector{Int}
+end
+
+@noinline function tuple_pair_sum(root, depth::Int)
+    total = 0.0
+    for (x, y) in LevelIter(depth, root, root)
+        total += x.values[1] * y.values[1]
+    end
+    return total
+end
 
 cell1 = Cell([1.0, 2.0, 3.0])
 cell2 = Cell([4.0, 5.0])
@@ -65,4 +78,12 @@ cells = collect(level_iter(em, 3))
     @test_throws "has no field" iterate(level_iter(em, 4))
     @test_throws "has no field" iterate(LevelIter(4, em))
     @test_throws "has no field" iterate(LevelIterIdx(em, 4))
+end
+
+@testset "Runtime-depth tuple zip allocations" begin
+    branches = ntuple(_ -> construct(TupleLevelNode, ntuple(_ -> Cell([1.0]), 16)), 16)
+    root = construct(TupleLevelNode, branches)
+    depth = parse(Int, "2")
+    @test tuple_pair_sum(root, depth) == 256.0
+    @test (@allocated tuple_pair_sum(root, depth)) <= 1_000_000
 end

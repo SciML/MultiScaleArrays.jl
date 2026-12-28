@@ -17,9 +17,7 @@ end
 ```
 """
 Base.@constprop :aggressive function level_iter(S, n::Int)
-    n == 1 && return S.nodes
-    n == 2 && return flatten(level_iter(node, 1) for node in S.nodes)
-    return flatten(level_iter(node, n - 1) for node in S.nodes)
+    return n == 1 ? S.nodes : flatten(level_iter(node, n - 1) for node in S.nodes)
 end
 
 """
@@ -79,8 +77,4 @@ for (state_node, derivative_node) in LevelIter(2, state, derivative)
 end
 ```
 """
-Base.@constprop :aggressive function LevelIter(n::Int, S::AbstractMultiScaleArray...)
-    n == 1 && return zip((level_iter(s, 1) for s in S)...)
-    n == 2 && return zip((level_iter(s, 2) for s in S)...)
-    return zip((level_iter(s, n) for s in S)...)
-end
+Base.@constprop :aggressive LevelIter(n::Int, S::AbstractMultiScaleArray...) = zip((level_iter(s, n) for s in S)...)
