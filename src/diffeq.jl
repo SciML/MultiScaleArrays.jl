@@ -292,7 +292,7 @@ end
 # type instead — the SDE-side caches still subtype `StochasticDiffEqMutableCache`.
 function add_node_non_user_cache!(
         integrator::SciMLBase.AbstractODEIntegrator,
-        cache::StochasticDiffEq.StochasticDiffEqMutableCache,
+        cache::StochasticDiffEqCore.StochasticDiffEqMutableCache,
         idxs::AbstractUnitRange,
         x::AbstractArray, node...
     )
@@ -307,7 +307,7 @@ end
 
 function add_node_non_user_cache!(
         integrator::SciMLBase.AbstractODEIntegrator,
-        cache::StochasticDiffEq.StochasticDiffEqMutableCache,
+        cache::StochasticDiffEqCore.StochasticDiffEqMutableCache,
         idxs::AbstractUnitRange,
         x::AbstractArray
     )
@@ -322,7 +322,7 @@ end
 
 function remove_node_non_user_cache!(
         integrator::SciMLBase.AbstractODEIntegrator,
-        cache::StochasticDiffEq.StochasticDiffEqMutableCache,
+        cache::StochasticDiffEqCore.StochasticDiffEqMutableCache,
         idxs::AbstractUnitRange,
         node...
     )
@@ -340,24 +340,24 @@ end
 function add_node_noise!(integrator, idxs, x, node...)
     for c in integrator.W.S₁
         add_node!(c[2], copy(x), node...)
-        if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+        if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
             add_node!(c[3], copy(x), node...)
         end
-        StochasticDiffEq.fill_new_noise_caches!(integrator, c, c[1], idxs)
+        StochasticDiffEqCore.fill_new_noise_caches!(integrator, c, c[1], idxs)
     end
     for c in integrator.W.S₂
         add_node!(c[2], copy(x), node...)
-        if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+        if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
             add_node!(c[3], copy(x), node...)
         end
-        StochasticDiffEq.fill_new_noise_caches!(integrator, c, c[1], idxs)
+        StochasticDiffEqCore.fill_new_noise_caches!(integrator, c, c[1], idxs)
     end
 
     add_node!(integrator.W.dW, copy(x), node...)
     integrator.W.dW[idxs] .= zero(eltype(integrator.u))
     add_node!(integrator.W.curW, copy(x), node...)
     integrator.W.curW[idxs] .= zero(eltype(integrator.u))
-    if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         add_node!(integrator.W.dZ, copy(x), node...)
         integrator.W.dZ[idxs] .= zero(eltype(integrator.u))
         add_node!(integrator.W.curZ, copy(x), node...)
@@ -367,14 +367,14 @@ function add_node_noise!(integrator, idxs, x, node...)
     i = length(integrator.u)
     add_node!(integrator.W.dWtilde, copy(x), node...)
     add_node!(integrator.W.dWtmp, copy(x), node...)
-    if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         add_node!(integrator.W.dZtmp, copy(x), node...)
         add_node!(integrator.W.dZtilde, copy(x), node...)
     end
 
     # fill in rands
     fill!(@view(integrator.W.curW[idxs]), zero(eltype(integrator.u)))
-    return if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    return if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         fill!(@view(integrator.W.curZ[idxs]), zero(eltype(integrator.u)))
     end
 end
@@ -382,24 +382,24 @@ end
 function add_node_noise!(integrator, idxs, x)
     for c in integrator.W.S₁
         add_node!(c[2], copy(x))
-        if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+        if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
             add_node!(c[3], copy(x))
         end
-        StochasticDiffEq.fill_new_noise_caches!(integrator, c, c[1], idxs)
+        StochasticDiffEqCore.fill_new_noise_caches!(integrator, c, c[1], idxs)
     end
     for c in integrator.W.S₂
         add_node!(c[2], copy(x))
-        if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+        if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
             add_node!(c[3], copy(x))
         end
-        StochasticDiffEq.fill_new_noise_caches!(integrator, c, c[1], idxs)
+        StochasticDiffEqCore.fill_new_noise_caches!(integrator, c, c[1], idxs)
     end
 
     add_node!(integrator.W.dW, copy(x))
     integrator.W.dW[idxs] .= zero(eltype(integrator.u))
     add_node!(integrator.W.curW, copy(x))
     integrator.W.curW[idxs] .= zero(eltype(integrator.u))
-    if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         add_node!(integrator.W.dZ, copy(x))
         integrator.W.dZ[idxs] .= zero(eltype(integrator.u))
         add_node!(integrator.W.curZ, copy(x))
@@ -409,14 +409,14 @@ function add_node_noise!(integrator, idxs, x)
     i = length(integrator.u)
     add_node!(integrator.W.dWtilde, copy(x))
     add_node!(integrator.W.dWtmp, copy(x))
-    if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         add_node!(integrator.W.dZtmp, copy(x))
         add_node!(integrator.W.dZtilde, copy(x))
     end
 
     # fill in rands
     fill!(@view(integrator.W.curW[idxs]), zero(eltype(integrator.u)))
-    return if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    return if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         fill!(@view(integrator.W.curZ[idxs]), zero(eltype(integrator.u)))
     end
 end
@@ -430,7 +430,7 @@ function remove_node_noise!(integrator, node...)
     end
     for c in integrator.W.S₂
         remove_node!(c[2], node...)
-        if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+        if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
             remove_node!(c[3], node...)
         end
     end
@@ -439,7 +439,7 @@ function remove_node_noise!(integrator, node...)
     remove_node!(integrator.W.dWtmp, node...)
     remove_node!(integrator.W.curW, node...)
 
-    return if StochasticDiffEq.alg_needs_extra_process(integrator.alg)
+    return if StochasticDiffEqCore.alg_needs_extra_process(integrator.alg)
         remove_node!(integrator.W.curZ, node...)
         remove_node!(integrator.W.dZtmp, node...)
         remove_node!(integrator.W.dZtilde, node...)
